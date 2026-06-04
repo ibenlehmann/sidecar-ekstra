@@ -1,0 +1,192 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<header class="header">
+  <nav class="menu">
+
+    <button class="burger" id="burger-btn">
+      ☰
+    </button>
+
+    
+    <div class="nav-gruppe" id="nav-menu">
+      <a href="/"><button class="knap" >Da/En</button></a>
+      <a class="menuLine" href="/menukort">Menu</a>
+      <a href="/">Book bord </a>
+      <a class="selskaberLine" href="/selskaber">Selskaber</a>
+
+    <div class=" hidethis">
+           <a href="/">Gavekort</a>
+      <a class="CocktailLine" href="/cocktailcatering">Cocktail catering</a>
+      <a href="/">Aftenbar</a>
+    </div>
+      </div>
+
+    <a href="/" class="logo">Sidecar</a>
+
+    <div class="nav-gruppe right" >
+      <a href="/">Gavekort</a>
+      <a href="/cocktailcatering">Cocktail catering</a>
+      <a href="/">Aftenbar</a>
+    </div>
+
+  </nav>
+</header>
+
+<script>
+  const burgerBtn = document.getElementById("burger-btn");
+  const navMenu = document.getElementById("nav-menu");
+
+  burgerBtn?.addEventListener("click", () => {
+    navMenu?.classList.toggle("open");
+  });
+</script>
+
+<style>
+
+.header {
+  background: var(--color-secondary);
+  padding: 28px 0px;
+ 
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+   z-index: 1000;
+  
+}
+
+/* BURGERMENUEN */
+.burger {
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+
+.nav-gruppe {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+
+   position: absolute;
+  top: 80px;
+  left: 0;
+  right: 0;
+
+  width: 100%;
+  background: var(--color-secondary);
+  padding: 20px 40px;
+}
+
+
+.nav-gruppe.open {
+  display: flex;
+   width: 100%;
+}
+
+.right {
+  display: none;
+}
+
+a {
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  transition: opacity 0.2s ease;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+.logo {
+  color: var(--color-white);
+  font-size: 32px;
+  line-height: 1;
+  white-space: nowrap;
+  font-family: "Gloock", serif;
+  font-weight: 400;
+  padding-right: 2rem;
+}
+
+.hidethis {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.knap {
+  padding: 5px 12px;
+  font-size: 12px;
+  background-color: var(--color-action2);
+  color: var(--color-secondary);
+}
+
+.knap:hover{
+  background-color: var(--color-action);
+  color: var(--color-white);
+}
+
+
+@media (min-width: 900px) {
+
+  .burger {
+    display: none;
+  }
+
+  .header {
+    padding: 28px 60px;
+  }
+
+  .menu {
+    gap: 48px;
+  }
+
+  .nav-gruppe {
+    display: flex !important;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    flex: 1;
+    background: none;
+    padding: 0;
+    width: auto;
+  }
+
+  .right {
+   justify-content: flex-start;
+    padding-left: 90px;
+    display: flex;
+  }
+
+  a {
+    font-size: 20px;
+  }
+
+  .logo {
+    font-size: 55px;
+    padding-left: 6rem;
+  }
+
+  .hidethis {
+  display: none;
+}
+
+.knap {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+}
+
+</style>
