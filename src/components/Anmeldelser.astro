@@ -1,0 +1,309 @@
+---
+//@ts-nocheck
+const reviews = [{
+name:"James R.",
+rating: 4,
+date:"2 måneder siden",
+text: "Hyggeligt brunch sted med en super lækker buffet. Jeg var ikke den største fan af deres islatte da den var meget til den bitre side men den blev drukket og efterfulgt af en lækker tomat juice 😋 De varme retter var gode, især vaflen var ekstremt lækker. Det bedste synes jeg dog var buffeten, fyldt med et udvalgt af allerede sammensat yoghurt/puddings, lækre salater, super godt brød og en masse lækkert at putte ovenpå. Absolut et sted hvor det er en super god ide at booke bord, men så længe man husker det vil jeg absolut anbefale Sidecar som et super hyggeligt brunch sted",
+image:"/img/google-logo.webp"
+},
+{
+name:"Kirsten Boas",
+rating: 5,
+date:"5 måneder siden",
+text: "Rigtig fint udvalg af brunch-lækkerier for kødspisere, vegetarer og dem ind imellem. Appetitlig buffet (små fade der hele tiden fornyes), rimelige priser, venligt personale. God stemning. I kan rolig droppe den dæmpede højtalermusik helt, lokalet er forholdsvis lille og det er SÅ hyggelig bare med stille snakken ved bordene.",
+image:"/img/google-logo.webp"
+},
+{
+name:"shw02",
+rating: 5,
+date: "5 måneder siden",
+text: "Mit favorit sted i København til brunch. Man får virkelig noget for pengene, og det er tydeligt at maden altid er frisklavet. De har virkelig formået at naile buffet, hvilket ellers ikke er nemt.",
+image:"/img/google-logo.webp"
+},
+{
+name:"S B",
+rating: 4,
+date:"6 måneder siden",
+text: "Dejligt besøg! Sad perfekt. Brunch kl 12 og mums det var lækkert. Min mand og jeg nød det👍. Venlig betjening☀️. Elsker den dæmpede belysning😊. Vi kommer igen men tager lige lidt flere med næste gang👍. Tak for mad.",
+image:"/img/google-logo.webp"
+}, 
+{
+name:"Mette Fredensborg",
+rating: 5,
+date: "7 måneder siden",
+text:"Har været der til brunch flere gange. Syntes konceptet er genialt med en blanding af ta-selv-bord og selvvalgte retter. Det er lækre råvarer, og flot præsenteret og veltillavet. Man har en seating på 1,5 time, hvilket virker meget tilpas.",
+image:"/img/google-logo.webp"
+},
+{
+name:"INO",
+rating: 4,
+date:"11 måneder siden",
+text: "Relativt godt sted, lidt for trangt og travlt, men der er friske og gode råvarer. Anderledes end andre brunch steder med helt andet udbud! Vil definitivt anbefale komme hertil",
+image:"/img/google-logo.webp"
+}
+
+]
+---
+
+<section class="text">
+			<h2>Hvad siger vores gæster?</h2>
+			<p class="stjerne">{"★".repeat(4)}{"☆".repeat(1)}</p>
+			<p class="baseret_på">Baseret på 1.567 anmeldelser</p>
+        </section>
+
+        <section>
+
+            <ul>
+  <li>
+    <div class="reviews">
+      {reviews.slice(0, 2).map((review) => (
+        <div class="review_card">
+          <div class="rating">
+        {"★".repeat(review.rating)}
+        {"☆".repeat(5 - review.rating)}
+      </div>
+      <div class="grid_name_date">
+        <div>
+	  <p>{review.name}</p></div>
+      <div class="date">
+	  <p>{review.date}</p></div>
+      </div>
+      <p class="text_review">{review.text}</p>
+	  <p class="text_review">{review.postet}</p>
+      <div class="postet">
+     <p class="text_review">Postet på</p>
+   <img src={review.image} alt="Google logo" />
+</div>
+        </div>
+      ))}
+    </div>
+  </li>
+
+  <li>
+    <div class="reviews">
+      {reviews.slice(2, 4).map((review) => (
+        <div class="review_card">
+          <div class="rating">
+        {"★".repeat(review.rating)}
+        {"☆".repeat(5 - review.rating)}
+      </div>
+      <div class="grid_name_date">
+        <div>
+	  <p>{review.name}</p></div>
+      <div class="date">
+	  <p>{review.date}</p></div>
+      </div>
+      <p class="text_review">{review.text}</p>
+  <div class="postet">
+     <p class="text_review">Postet på</p>
+   <img src={review.image} alt="Google logo" />
+</div>
+        </div>
+      ))}
+    </div>
+  </li>
+
+  <li>
+    <div class="reviews">
+      {reviews.slice(4, 6).map((review) => (
+        <div class="review_card">
+              <div class="rating">
+        {"★".repeat(review.rating)}
+        {"☆".repeat(5 - review.rating)}
+      </div>
+      <div class="grid_name_date">
+        <div>
+	  <p>{review.name}</p></div>
+      <div class="date">
+	  <p>{review.date}</p></div>
+      </div>
+      <p class="text_review">{review.text}</p>
+      <div class="postet">
+     <p class="text_review">Postet på</p>
+   <img src={review.image} alt="Google logo" />
+</div>
+        </div>
+      ))}
+    </div>
+  </li>
+</ul>
+
+        </section>
+
+
+        <style>
+	
+	.review_card {
+		border: solid 0.5px black;
+		padding: 30px;
+		margin: 1rem 6rem;
+	}
+
+    .text{
+        text-align: center;
+    }
+    .text h2{
+        color: var(--color-secondary);
+    }
+    .grid_name_date{
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 20px;
+    }
+    .date p{
+        font-size: 10px;
+        margin-top: 18px;
+    }
+
+    .rating, .stjerne {
+	font-size: 1.5rem;
+	color: #fccc15
+}
+
+.stjerne{
+    font-size: 2.5rem;
+    letter-spacing: 20px;
+    margin-bottom: 0px;
+}
+.baseret_på{
+    font-size: 0.9rem;
+    
+}
+.postet{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.postet img{
+    height: 1.2rem;
+    width: auto;
+}
+
+
+
+
+ul {
+  width: 100vw;
+  height: 670px;
+  padding: 10px;
+
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+
+  columns: 1;
+  text-align: center;
+  margin-bottom: 50px;
+}
+li {
+  list-style-type: none;
+
+  display: inline-block;
+  height: 100%;
+  text-align: left;
+}
+
+ul::column {
+  scroll-snap-align: center;
+}
+ul::scroll-button(*) {
+  border: 0;
+  font-size: 2rem;
+  background: none;
+  color: black;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+ul::scroll-button(*):hover,
+ul::scroll-button(*):focus {
+  opacity: 1;
+}
+
+ul::scroll-button(*):active {
+  translate: 1px 1px;
+}
+
+ul::scroll-button(*):disabled {
+  opacity: 0.2;
+  cursor: unset;
+}
+
+ul::scroll-button(left) {
+  content: "<";
+  font-family: "Gloock", serif;
+  font-size: 6rem;
+}
+
+ul::scroll-button(right) {
+  content: ">";
+  font-family: "Gloock", serif;
+  font-size: 6rem;
+}
+
+ul {
+  anchor-name: --my-carousel;
+}
+
+ul::scroll-button(*) {
+  position: absolute;
+  position-anchor: --my-carousel;
+}
+
+ul::scroll-button(left) {
+  right: calc(anchor(left) - 70px);
+  bottom: calc(anchor(center) + 13px);
+}
+
+ul::scroll-button(right) {
+  left: calc(anchor(right) - 70px);
+  bottom: calc(anchor(center) + 13px);
+}
+    
+
+@media (min-width: 800px) {
+.reviews{
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 1fr;
+	gap: 50px;
+	margin: 2rem 10rem ;
+}
+.review_card{
+    margin: 1rem;
+}
+
+.date p{
+    font-size: 14px;
+    margin-top: 22px;
+}
+.text_review{
+    font-size: 16px;
+}
+
+.postet img{
+    height: 1.5rem;
+    width: auto;
+}
+
+ul::scroll-button(left) {
+  right: calc(anchor(left) - 110px);
+  bottom: calc(anchor(center) + 13px);
+}
+
+ul::scroll-button(right) {
+  left: calc(anchor(right) - 110px);
+  bottom: calc(anchor(center) + 13px);
+}
+}
+
+
+
+
+
+
+
+
+
+
+</style>
